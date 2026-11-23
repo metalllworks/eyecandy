@@ -3,7 +3,7 @@
 <head>
 <base href="/">
 <script>
-if (!new URLSearchParams(location.search).has("app")) history.replaceState(null, "", "?app" + location.hash);
+if (!new URLSearchParams(location.search).has("app")) history.replaceState(null, "", location.pathname + "?app" + location.hash);
 addEventListener("click", e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]');
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
